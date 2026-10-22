@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shampoo Pentaoxidil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma coluna estreita como o rótulo; cores do frasco (roxo, verde, amarelo) */
+:root{
+  --bg:#f5f4fa; --surface:#ffffff; --fg:#1e1a2e; --muted:#5f5a72; --line:#e0ddeb;
+  --accent:#4a2fa3; --accent-ink:#ffffff; --green:#3f8a3a; --tag:#ece8f8; --yellow:#f4e04d; --yellow-ink:#2a2400;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13111c; --surface:#1c1929; --fg:#ece9f5; --muted:#a9a3bf; --line:#2e2a40;
+  --accent:#a995f2; --accent-ink:#16112b; --green:#7cc576; --tag:#251f3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13111c; --surface:#1c1929; --fg:#ece9f5; --muted:#a9a3bf; --line:#2e2a40;
+  --accent:#a995f2; --accent-ink:#16112b; --green:#7cc576; --tag:#251f3a; color-scheme:dark}
+*{box-sizing:border-box}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.foto{max-width:100%;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.foto img{display:block;width:100%;height:auto}
+.marca{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1.08;margin:4px 0 8px;text-wrap:balance}
+.selos{display:flex;flex-wrap:wrap;gap:6px}
+.selo{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tag);color:var(--accent)}
+.selo.y{background:var(--yellow);color:var(--yellow-ink)}
+.sub{color:var(--muted);margin:10px 0 0}
+.lote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lote div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.lote span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lote b{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+section h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+section p{margin:0}
+.beneficios{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.beneficios li{display:flex;gap:10px;align-items:center;font-weight:500}
+.beneficios li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.passo b{color:var(--accent)}
+.alerta{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.inci{font-size:14px;color:var(--muted)}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.sac{text-align:center;font-size:15px}
+.sac b{display:block;font-size:20px;font-variant-numeric:tabular-nums;user-select:all}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;min-width:0;overflow-wrap:anywhere}
+footer{font-size:12px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+// ===== Dados do produto: é só isto que muda de um produto para outro =====
+const produto = {
+  marca: "Merli Cosméticos",
+  nome: "Shampoo Pentaoxidil 300 ml",
+  foto: "foto.jpg",
+  selos: [["Estimula o crescimento","y"],["Premium"],["Cabelo · Barba · Sobrancelha"]],
+  descricao: "Formulado com ativos de ponta, o Shampoo Pentaoxidil limpa com suavidade, sem agredir o couro cabeludo, e o prepara para receber a Loção Pentaoxidil. Assim os ativos são absorvidos com mais facilidade, estimulando o folículo e ajudando a formar fios mais densos e fortes.",
+  beneficios: ["Limpeza suave","Complexo de aminoácidos","Estimula novos fios","Ativa a circulação","Força e resistência"],
+  modoDeUso: [
+    "Aplique o shampoo no couro cabeludo <b>ainda seco</b>.",
+    "Deixe agir de <b>5 a 10 minutos</b> e enxágue.",
+    "Aplique novamente, faça espuma e enxágue bem.",
+    "Em seguida, aplique a <b>Loção Pentaoxidil</b> no couro cabeludo e massageie suavemente com as pontas dos dedos."
+  ],
+  precaucoes: "Evite o contato com os olhos. Caso aconteça, enxágue com água em abundância. Havendo irritação, suspenda o uso e procure orientação médica. Não ingerir. Mantenha fora do alcance de crianças, em local seco e ao abrigo da luz.",
+  composicao: "Cocamidopropyl Betaine, Parfum, EDTA Dissodic, Benzophenone-4, Menthol, Kaolin, Sodium Laureth Sulfate, Glycol Distearate, Dimethiconol (and) TEA-Dodecylbenzenesulfonate, Cyclomethicone, Polyquaternium-10, Hydrolyzed Keratin, Methylchloroisothiazolinone (and) Methylisothiazolinone.",
+  whatsapp: "",          // número com DDI e DDD, só dígitos. Ex.: "5544999999999"
+  sac: "+55 (44) 3280-1365",
+  fabricante: [
+    ["Fabricante","Esplendor Ind. de Cosméticos Ltda."],
+    ["CNPJ","32.729.418/0001-20"],
+    ["Endereço","Av. Radial Sul, 1904, Assis Chateaubriand – PR"],
+    ["Anvisa","Aut. Func. MS 404900-8 · Processo 25351.057631/2026-99"],
+    ["Farm. Resp.","Cleyton Sampaio Serrute – CRF/PR 36988"],
+    ["Código de barras","7898597521946"]
+  ]
+};
+// ==========================================================================
+
+const p = produto;
+const zap = p.whatsapp ? `<div class="btns"><a class="btn" href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent(`Olá! Vi o QR Code do ${p.nome} e quero mais informações.`)}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>` : "";
+document.getElementById("app").innerHTML = `
+  <div class="foto"><img src="${p.foto}" alt="Frasco do ${p.nome}"></div>
+  <div>
+    <div class="marca">${p.marca}</div>
+    <h1>${p.nome}</h1>
+    <div class="selos">${p.selos.map(([t,c])=>`<span class="selo ${c||""}">${t}</span>`).join("")}</div>
+    <p class="sub">${p.descricao}</p>
+  </div>
+  ${zap}
+  <section><h2>Benefícios</h2><ul class="beneficios">${p.beneficios.map(b=>`<li>${b}</li>`).join("")}</ul></section>
+  <section><h2>Modo de uso</h2><ol>${p.modoDeUso.map(i=>`<li class="passo">${i}</li>`).join("")}</ol></section>
+  <section><h2>Precauções</h2><div class="alerta">${p.precaucoes}</div></section>
+  <section><h2>Lote e validade</h2>
+    <div class="alerta">Lote, fabricação e validade: <b>vide embalagem</b>.</div></section>
+  <section><h2>Composição</h2><p class="inci">${p.composicao}</p></section>
+  <section class="sac"><h2>Atendimento ao consumidor</h2><b>${p.sac}</b></section>
+  <section><h2>Informações legais</h2><dl>${p.fabricante.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></section>
+  <footer>${p.marca} · Indústria brasileira · Página aberta pelo QR Code do rótulo</footer>`;
+</script>
+</body>
+</html>
