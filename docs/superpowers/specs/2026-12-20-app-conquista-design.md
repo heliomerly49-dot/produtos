@@ -1,7 +1,7 @@
 # App de mensagens para conquista — Desenho
 
 Data: 2026-12-20
-Status: rascunho para aprovação
+Status: aguardando aprovação do dono
 
 ## 1. Intenção e o porquê
 
@@ -171,8 +171,14 @@ Eventos do webhook da Hotmart que o servidor trata:
   quando combinarem com o perfil.
 - **LGPD.** Página curta de privacidade dizendo o que é guardado (e-mail,
   dados da assinatura, perfil dele, contador) e o que não é (prints).
-- **Marca separada.** O repositório hoje é da Merli Cosméticos. O app fica
-  numa pasta própria e **não** aparece na lista de produtos da Merli.
+- **Marca separada (decisão do dono).** O app não tem ligação visível com a
+  Merli Cosméticos: endereço próprio, fora do site da Merli, e não aparece na
+  lista de produtos dela. Começa num endereço gratuito próprio (ex.:
+  `nomedoapp.pages.dev`) e migra para um domínio próprio (ex.:
+  `nomedoapp.com.br`) quando o nome do produto for definido.
+- **Código em repositório próprio (proposta).** Como a marca é separada, o
+  código fica num repositório novo, não neste da Merli. Este repositório guarda
+  só este documento de desenho até o novo existir.
 
 ## 8. Abordagens consideradas
 
@@ -192,6 +198,7 @@ uso principal.
 - Produto pago, por assinatura com renovação automática.
 - Dois planos: mensal R$ 27 (100 gerações) e trimestral R$ 47 (300 gerações).
 - Venda pela Hotmart (o dono já tem conta).
+- Marca separada da Merli Cosméticos (endereço próprio).
 - Uso principal: responder conversa a partir de print.
 - Primeira mensagem pode partir do print do perfil dela no Instagram.
 - Três usos: responder conversa, primeira mensagem, mensagem para a ex.
@@ -216,3 +223,6 @@ uso principal.
   bancária) e criação do produto com os dois planos de assinatura.
 - Conta na API da Anthropic (chave de API) com crédito.
 - Conta no serviço de hospedagem escolhido.
+- Conferir na Hotmart se o nome de vendedor exibido no produto pode ser
+  diferente de "Merli"; se não puder, decidir entre aceitar ou usar outra conta.
+- Mais tarde: escolher o nome do app e comprar o domínio.
