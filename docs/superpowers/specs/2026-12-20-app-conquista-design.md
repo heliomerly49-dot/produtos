@@ -199,6 +199,8 @@ uso principal.
 - Dois planos: mensal R$ 27 (100 gerações) e trimestral R$ 47 (300 gerações).
 - Venda pela Hotmart (o dono já tem conta).
 - Marca separada da Merli Cosméticos (endereço próprio).
+- É um projeto pessoal do dono: vendido pela conta pessoal dele na Hotmart,
+  sem ligação com a Merli.
 - Uso principal: responder conversa a partir de print.
 - Primeira mensagem pode partir do print do perfil dela no Instagram.
 - Três usos: responder conversa, primeira mensagem, mensagem para a ex.
@@ -223,6 +225,4 @@ uso principal.
   bancária) e criação do produto com os dois planos de assinatura.
 - Conta na API da Anthropic (chave de API) com crédito.
 - Conta no serviço de hospedagem escolhido.
-- Conferir na Hotmart se o nome de vendedor exibido no produto pode ser
-  diferente de "Merli"; se não puder, decidir entre aceitar ou usar outra conta.
 - Mais tarde: escolher o nome do app e comprar o domínio.
