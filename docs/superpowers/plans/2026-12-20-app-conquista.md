@@ -260,7 +260,13 @@ O deploy em si é feito pelo dono (ou com a autorização dele), porque usa as c
 
 ---
 
-## Decisão pendente (do dono, antes da Task 6)
+## Decisões do dono (2026-12-20)
+
+- Modelo inicial: **`claude-sonnet-5-5`** (`MODEL` em `wrangler.jsonc`); comparar depois com `claude-haiku-5-5` usando prints reais.
+- Código em repositório novo e próprio (`app-conquista`).
+- Execução: subagent-driven (revisão a cada etapa).
+
+## Referência: custo por modelo
 
 Qual modelo de IA usar. Estimativa por geração (1 print + perfil ≈ 3 mil tokens de entrada, ≈ 600 de saída):
 
