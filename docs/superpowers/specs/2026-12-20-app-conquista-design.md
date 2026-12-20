@@ -1,7 +1,7 @@
 # App de mensagens para conquista — Desenho
 
 Data: 2026-12-20
-Status: aguardando aprovação do dono
+Status: aprovado pelo dono em 2026-12-20
 
 ## 1. Intenção e o porquê
 
